@@ -3,7 +3,7 @@
    - Phone / PIN fields accept digits only
    - Emails each submission through FormSubmit (SITE_CONFIG.formEndpoint), no server needed */
 // Change this date whenever privacy.html is updated, so each email shows which version was agreed to.
-const PRIVACY_POLICY_VERSION = "5 December 2026";
+const PRIVACY_POLICY_VERSION = "13 December 2026";
 
 (function () {
   "use strict";

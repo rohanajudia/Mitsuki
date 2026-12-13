@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found - Mitsuki Crop Energy</title>
+  <meta name="robots" content="noindex">
+  <!-- GitHub Pages shows this page for ANY address that does not exist, at any depth,
+       so every link and picture below uses a full path starting with SITE_BASE.
+       If the website moves (for example to its own domain), change SITE_BASE in both places below. -->
+  <script>
+    (function () {
+      var SITE_BASE = "/Mitsuki/frontend/";
+      var PAGES = ["index.html", "about.html", "products.html", "product.html", "dealer-network.html",
+                   "become-a-dealer.html", "contact.html", "privacy.html", "terms.html"];
+      // An address that is missing only the "frontend/" part, e.g. /Mitsuki/products.html?crop=fruits:
+      // send the visitor straight to the right page.
+      var path = location.pathname;
+      var root = SITE_BASE.replace(/frontend\/$/, "");
+      if (path.indexOf(SITE_BASE) !== 0 && path.indexOf(root) === 0) {
+        var page = path.slice(root.length);
+        if (PAGES.indexOf(page) !== -1) location.replace(SITE_BASE + page + location.search + location.hash);
+      }
+    })();
+  </script>
+  <link rel="icon" href="/Mitsuki/frontend/favicon.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+           font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #243324; background: #f4faf0; }
+    main { max-width: 520px; text-align: center; background: #fff; border: 2px solid #cfe6bd;
+           border-radius: 12px; padding: 40px 28px; }
+    img { width: 150px; height: auto; }
+    h1 { font-size: 1.8rem; margin: 20px 0 8px; }
+    p { color: #556655; line-height: 1.6; margin: 0 0 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    a.btn { display: inline-block; padding: 12px 22px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+    .primary { background: #6fa83a; color: #17261a; }
+    .primary:hover { background: #5b9230; color: #fff; }
+    .outline { border: 2px solid #6fa83a; color: #243324; }
+    .outline:hover { background: #e4f2da; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/Mitsuki/frontend/images/logo.webp" alt="Mitsuki - Growing Strong" width="150" height="61">
+    <h1>Page not found</h1>
+    <p>The page you were looking for does not exist or has moved. Try one of these instead.</p>
+    <div class="actions">
+      <a class="btn primary" href="/Mitsuki/frontend/">Home</a>
+      <a class="btn outline" href="/Mitsuki/frontend/products.html">Products</a>
+      <a class="btn outline" href="/Mitsuki/frontend/contact.html">Contact us</a>
+    </div>
+  </main>
+</body>
+</html>

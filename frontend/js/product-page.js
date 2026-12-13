@@ -96,7 +96,11 @@
         : "");
   }
 
+  // Space was reserved while loading (css/base.css); release it once something is shown.
+  function doneLoading() { root.classList.remove("is-loading"); }
+
   if (!slug) {
+    doneLoading();
     root.innerHTML = messageHtml("Product not found", "No product was selected.");
     return;
   }
@@ -111,5 +115,6 @@
       }
       render(product, all);
     })
-    .catch(function () { root.innerHTML = productsErrorHtml(); });
+    .catch(function () { root.innerHTML = productsErrorHtml(); })
+    .then(doneLoading);
 })();

@@ -13,7 +13,9 @@
 .product-detail-image img {
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  object-fit: contain;              /* show the whole pack, never crop it */
+  padding: 12px;
+  background: var(--white);
   border-radius: var(--radius);
   border: 1px solid var(--green-200);
 }

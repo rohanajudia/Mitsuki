@@ -13,6 +13,9 @@
      MitsukiConsent.open()       -> open the settings window
      window event "mitsuki:consent" fires when the choice changes (event.detail = the choice)
 
+   The banner only appears once an analytics ID is set in js/analytics.js: with no analytics
+   switched on there is nothing to ask about. "Cookie settings" in the footer always works.
+
    If you change what data is collected, raise CONSENT_VERSION so every visitor is asked again. */
 (function () {
   "use strict";
@@ -152,8 +155,19 @@
 
   window.MitsukiConsent = { get: read, open: openSettings };
 
-  if (!read()) {
-    if (document.body) showBanner();
-    else document.addEventListener("DOMContentLoaded", showBanner);
+  // Ask only when there is something to ask about: an analytics ID is set in js/analytics.js.
+  // (Checked after all page scripts have loaded, because analytics.js loads after this file.)
+  function analyticsConfigured() {
+    return typeof ANALYTICS_CONFIG !== "undefined" &&
+      Boolean(ANALYTICS_CONFIG.ga4MeasurementId || ANALYTICS_CONFIG.clarityProjectId);
   }
+
+  function maybeShowBanner() {
+    if (!read() && analyticsConfigured()) showBanner();
+  }
+
+  // Deferred scripts run while readyState is "interactive", before DOMContentLoaded,
+  // so waiting for that event means analytics.js has run too.
+  if (document.readyState === "complete") maybeShowBanner();
+  else document.addEventListener("DOMContentLoaded", maybeShowBanner);
 })();
