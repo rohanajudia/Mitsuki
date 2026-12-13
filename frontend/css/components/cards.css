@@ -72,11 +72,9 @@
 /* Category tabs */
 .tabs {
   display: flex;
+  flex-wrap: wrap;          /* wrap onto a second row on small screens, so no tab is cut off */
   gap: 10px;
   margin-bottom: 28px;
-  padding-bottom: 6px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }
 .tab {
   flex: 0 0 auto;
@@ -90,6 +88,10 @@
   cursor: pointer;
 }
 .tab:hover { background: var(--green-50); }
+@media (max-width: 560px) {
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  .tab { padding: 10px 12px; }
+}
 .tab[aria-pressed="true"] { background: var(--green-500); border-color: var(--green-500); color: #17261a; }
 .results-note { color: var(--text-muted); margin-bottom: 20px; }
 .load-error { padding: 16px 20px; background: var(--green-50); border: 2px dashed var(--green-200); border-radius: var(--radius); }

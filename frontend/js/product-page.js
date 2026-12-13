@@ -17,14 +17,40 @@
     return '<div class="detail-block"><h2>' + title + "</h2>" + content + "</div>";
   }
 
+  /* Page address, description and link-preview tags for this product (search engines read these) */
+  function setHeadTags(product) {
+    const url = SITE_URL + "product.html?slug=" + encodeURIComponent(product.slug);
+    const description = product.summary || product.name;
+    const isPhoto = !/\.svg$/i.test(product.image);   // link previews cannot show SVG pictures
+
+    function setMeta(attr, key, value) {
+      let el = document.querySelector("meta[" + attr + '="' + key + '"]');
+      if (!el) { el = document.createElement("meta"); el.setAttribute(attr, key); document.head.appendChild(el); }
+      el.setAttribute("content", value);
+    }
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
+    canonical.href = url;
+
+    setMeta("name", "description", description);
+    setMeta("property", "og:url", url);
+    setMeta("property", "og:title", document.title);
+    setMeta("property", "og:description", description);
+    setMeta("name", "twitter:title", document.title);
+    if (isPhoto) {
+      setMeta("property", "og:image", SITE_URL + product.image);
+      document.querySelectorAll('meta[property="og:image:width"], meta[property="og:image:height"]').forEach(function (el) { el.remove(); });
+    }
+  }
+
   function render(product, all) {
     const crop = CROPS.find(function (c) { return c.slug === product.crop; });
     const cropName = crop ? crop.name : "";
 
     document.title = product.name + " - Mitsuki Crop Energy";
     if (typeof trackEvent === "function") trackEvent("product_view", { product_name: product.name, crop: product.crop });
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", product.summary || product.name);
+    setHeadTags(product);
 
     let info = "";
     if (product.benefits && product.benefits.length) {
@@ -33,7 +59,7 @@
     }
     if (product.applicationMethod) info += blockHtml("Application method", "<p>" + escapeHtml(product.applicationMethod) + "</p>");
     if (product.dosage) info += blockHtml("Dosage", "<p>" + escapeHtml(product.dosage) + "</p>");
-    info += '<p class="detail-disclaimer">Dosage and use shown here are a general guide. Always read the product label before use, and follow local agricultural advice for your crop and soil.</p>';
+    if (product.applicationMethod || product.dosage) info += '<p class="detail-disclaimer">Dosage and use shown here are a general guide. Always read the product label before use, and follow local agricultural advice for your crop and soil.</p>';
 
     const related = all.filter(function (p) { return p.crop === product.crop && p.slug !== product.slug; }).slice(0, 4);
 
