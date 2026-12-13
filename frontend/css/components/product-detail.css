@@ -28,6 +28,7 @@
 
 .detail-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
+.detail-advice { display: block; margin-top: 56px; }
 .related { margin-top: 64px; }
 
 .detail-message { max-width: 560px; padding: 32px; background: var(--green-50); border: 2px dashed var(--green-200); border-radius: var(--radius); }
@@ -37,6 +38,7 @@
 }
 @media (max-width: 768px) {
   .product-detail-grid { grid-template-columns: 1fr; gap: 24px; }
+  .detail-advice { margin-top: 40px; }
   .related { margin-top: 44px; }
 }
 @media (max-width: 600px) {

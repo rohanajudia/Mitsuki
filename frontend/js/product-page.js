@@ -89,6 +89,7 @@
           "</div>" +
         "</div>" +
       "</div>" +
+      '<advice-banner class="detail-advice" product="' + escapeHtml(product.name) + '"></advice-banner>' +
       (related.length
         ? '<div class="related"><div class="section-head"><h2>More in ' + escapeHtml(cropName) + '</h2></div>' +
           '<div class="carousel-track">' + related.map(productCardHtml).join("") + "</div></div>"

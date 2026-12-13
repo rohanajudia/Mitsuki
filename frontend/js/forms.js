@@ -139,10 +139,18 @@ const PRIVACY_POLICY_VERSION = "5 December 2026";
     });
 
     // Pre-fill the contact message when arriving from a product's Enquire button
+    // (?product=...) or from the "Ask our team" advice box (?topic=advice).
     const messageField = form.elements.message;
-    const product = new URLSearchParams(location.search).get("product");
-    if (messageField && product && !messageField.value) {
-      messageField.value = "I would like to enquire about " + product + ".";
+    const params = new URLSearchParams(location.search);
+    const product = params.get("product");
+    if (messageField && !messageField.value) {
+      if (params.get("topic") === "advice") {
+        messageField.value = "I need advice on which product to use." +
+          (product ? " I am looking at " + product + "." : "") +
+          "\nMy crop: \nStage of growth: ";
+      } else if (product) {
+        messageField.value = "I would like to enquire about " + product + ".";
+      }
     }
 
     const fields = Array.from(form.querySelectorAll("input, select, textarea")).filter(function (input) {

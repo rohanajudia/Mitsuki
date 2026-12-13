@@ -21,7 +21,7 @@ const CONTACT = {
   email: "mitsukicrop@gmail.com",
   instagramHandle: "mitsukicrop.in",
   amazonStore: "https://www.amazon.in/stores/MitsukiCropEnergy/page/1672BDCF-DCC5-4D67-9D5C-AD57FBB238A3",
-  addressLines: ["Resident Zone, H/746, GJ SH 27,", "GIDC Phase-2, Dared,", "Jamnagar, Gujarat 361004"]
+  addressLines: ["H/746, GJ SH 27,", "GIDC Phase-2, Dared,", "Jamnagar, Gujarat 361004"]
 };
 
 const SITE_CONFIG = {

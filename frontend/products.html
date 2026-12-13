@@ -35,12 +35,14 @@
   <link rel="stylesheet" href="css/components/consent.css">
   <link rel="stylesheet" href="css/components/cards.css">
   <link rel="stylesheet" href="css/components/sections.css">
+  <link rel="stylesheet" href="css/components/advice-banner.css">
 
   <script src="js/data/crops.js" defer></script>
   <script src="js/data/products-loader.js" defer></script>
   <script src="js/components/site-header.js" defer></script>
   <script src="js/components/site-footer.js" defer></script>
   <script src="js/components/product-card.js" defer></script>
+  <script src="js/components/advice-banner.js" defer></script>
   <script src="js/products-page.js" defer></script>
 </head>
 <body>
@@ -51,15 +53,26 @@
     <section class="page-hero">
       <div class="container">
         <h1>Products</h1>
-        <p>Pick a crop group to see its products.</p>
+        <p>Search for a product, or pick a crop group to see its products.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
+        <form class="product-search" role="search" action="products.html">
+          <label class="visually-hidden" for="product-search">Search products</label>
+          <svg class="product-search-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zm5.3-2.2L21 21"/></svg>
+          <input type="search" id="product-search" name="q" placeholder="Search products, e.g. NPK" autocomplete="off" enterkeyhint="search">
+        </form>
         <div class="tabs" id="product-tabs" role="group" aria-label="Crop groups"></div>
         <p class="results-note" id="product-note" aria-live="polite"></p>
         <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <advice-banner></advice-banner>
       </div>
     </section>
 
