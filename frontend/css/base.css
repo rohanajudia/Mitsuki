@@ -124,3 +124,17 @@ p { margin: 0 0 1em; }
   overflow: hidden; clip: rect(0 0 0 0);
   white-space: nowrap; border: 0;
 }
+
+/* Reserve space for parts that JavaScript draws, so the page does not jump while loading.
+   ":not(:defined)" only applies until the part is drawn; after that it takes its real height. */
+site-header { min-height: var(--header-h); }
+crop-strip:not(:defined) { display: block; min-height: 103px; }
+crop-cards:not(:defined) { display: block; min-height: 315px; }
+product-carousel:not(:defined) { display: block; min-height: 510px; }
+site-footer:not(:defined) { display: block; min-height: 496px; }
+#product-root.is-loading,
+#product-grid:empty { min-height: 100vh; }   /* product list / details still loading */
+@media (max-width: 768px) {
+  crop-strip:not(:defined) { min-height: 80px; }
+  site-footer:not(:defined) { min-height: 900px; }
+}

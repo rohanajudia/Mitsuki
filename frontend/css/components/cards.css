@@ -47,7 +47,8 @@
   transition: box-shadow 0.2s, border-color 0.2s;
 }
 .product-card:hover { box-shadow: var(--shadow-hover); border-color: var(--green-500); }
-.product-card-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+/* contain, not cover: show the whole pack (photos are tall, the box is wide) */
+.product-card-img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--white); }
 .product-card-body {
   display: flex;
   flex-direction: column;
