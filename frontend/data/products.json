@@ -4,341 +4,181 @@
       "slug": "tripple-bloom",
       "crop": "fruits",
       "name": "Tripple Bloom",
-      "summary": "Sample: supports flowering and fruit set.",
-      "description": "Sample description for Tripple Bloom. Replace this with the real product description.",
+      "summary": "Crop nutrition for fruit crops. Full details coming soon.",
+      "description": "Full product details for Tripple Bloom are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/tripple-bloom.webp",
-      "featured": true,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": true
     },
     {
       "slug": "cham-cham",
       "crop": "fruits",
       "name": "Cham Cham",
-      "summary": "Sample: helps fruits fill out during growth.",
-      "description": "Sample description for Cham Cham. Replace this with the real product description.",
+      "summary": "Crop nutrition for fruit crops. Full details coming soon.",
+      "description": "Full product details for Cham Cham are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/cham-cham.webp",
-      "featured": true,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": true
     },
     {
       "slug": "lizon",
       "crop": "fruits",
       "name": "Lizon",
-      "summary": "Sample: a base feed for young orchard plants.",
-      "description": "Sample description for Lizon. Replace this with the real product description.",
+      "summary": "Crop nutrition for fruit crops. Full details coming soon.",
+      "description": "Full product details for Lizon are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/lizon.webp",
-      "featured": false,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": false
     },
     {
       "slug": "sweet-fruit-finisher",
       "crop": "fruits",
       "name": "Sweet Fruit Finisher",
-      "summary": "Sample: used in the final stage before harvest.",
-      "description": "Sample description for Sweet Fruit Finisher. Replace this with the real product description.",
+      "summary": "Crop nutrition for fruit crops. Full details coming soon.",
+      "description": "Full product details for Sweet Fruit Finisher are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/placeholder-fruits.svg",
-      "featured": false,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": false
     },
     {
       "slug": "citrus-care-mix",
       "crop": "fruits",
       "name": "Citrus Care Mix",
-      "summary": "Sample: a feed plan for citrus trees.",
-      "description": "Sample description for Citrus Care Mix. Replace this with the real product description.",
+      "summary": "Crop nutrition for fruit crops. Full details coming soon.",
+      "description": "Full product details for Citrus Care Mix are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/placeholder-fruits.svg",
-      "featured": false,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": false
     },
     {
       "slug": "n-p-k-00-00-50",
       "crop": "vegetables",
       "name": "N.P.K 00:00:50",
-      "summary": "Sample: early growth support after transplanting.",
-      "description": "Sample description for N.P.K 00:00:50. Replace this with the real product description.",
+      "summary": "Crop nutrition for vegetable crops. Full details coming soon.",
+      "description": "Full product details for N.P.K 00:00:50 are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/npk-000050.webp",
-      "featured": true,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": true
     },
     {
       "slug": "npk-00-52-34",
       "crop": "vegetables",
       "name": "NPK 00:52:34",
-      "summary": "Sample: for lettuce, spinach and similar crops.",
-      "description": "Sample description for NPK 00:52:34. Replace this with the real product description.",
+      "summary": "Crop nutrition for vegetable crops. Full details coming soon.",
+      "description": "Full product details for NPK 00:52:34 are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/npk-005234.webp",
-      "featured": true,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": true
     },
     {
       "slug": "root-crop-builder",
       "crop": "vegetables",
       "name": "Root Crop Builder",
-      "summary": "Sample: for carrots, radish and other roots.",
-      "description": "Sample description for Root Crop Builder. Replace this with the real product description.",
+      "summary": "Crop nutrition for vegetable crops. Full details coming soon.",
+      "description": "Full product details for Root Crop Builder are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/placeholder-vegetables.svg",
-      "featured": false,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": false
     },
     {
       "slug": "flower-and-fruit-mix",
       "crop": "vegetables",
       "name": "Flower and Fruit Mix",
-      "summary": "Sample: for tomato, chilli and brinjal.",
-      "description": "Sample description for Flower and Fruit Mix. Replace this with the real product description.",
+      "summary": "Crop nutrition for vegetable crops. Full details coming soon.",
+      "description": "Full product details for Flower and Fruit Mix are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/placeholder-vegetables.svg",
-      "featured": false,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": false
     },
     {
       "slug": "vegetable-vigour-plus",
       "crop": "vegetables",
       "name": "Vegetable Vigour Plus",
-      "summary": "Sample: all-round feed for vegetable beds.",
-      "description": "Sample description for Vegetable Vigour Plus. Replace this with the real product description.",
+      "summary": "Crop nutrition for vegetable crops. Full details coming soon.",
+      "description": "Full product details for Vegetable Vigour Plus are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/placeholder-vegetables.svg",
-      "featured": false,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": false
     },
     {
       "slug": "n-p-k-19-19-19",
       "crop": "field-crops",
       "name": "N.P.K 19:19:19",
-      "summary": "Sample: a base feed at sowing time.",
-      "description": "Sample description for N.P.K 19:19:19. Replace this with the real product description.",
+      "summary": "Crop nutrition for field crops. Full details coming soon.",
+      "description": "Full product details for N.P.K 19:19:19 are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/npk-191919.webp",
-      "featured": true,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": true
     },
     {
       "slug": "ultra-hd-00-52-34",
       "crop": "field-crops",
       "name": "Ultra HD 00:52:34",
-      "summary": "Sample: a feed plan for cotton.",
-      "description": "Sample description for Ultra HD 00:52:34. Replace this with the real product description.",
+      "summary": "Crop nutrition for field crops. Full details coming soon.",
+      "description": "Full product details for Ultra HD 00:52:34 are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/ultra-hd-005234.webp",
-      "featured": true,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": true
     },
     {
       "slug": "groundnut-booster",
       "crop": "field-crops",
       "name": "Groundnut Booster",
-      "summary": "Sample: support for groundnut growth.",
-      "description": "Sample description for Groundnut Booster. Replace this with the real product description.",
+      "summary": "Crop nutrition for field crops. Full details coming soon.",
+      "description": "Full product details for Groundnut Booster are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/placeholder-field-crops.svg",
-      "featured": false,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": false
     },
     {
       "slug": "cereal-growth-mix",
       "crop": "field-crops",
       "name": "Cereal Growth Mix",
-      "summary": "Sample: for wheat, bajra and similar cereals.",
-      "description": "Sample description for Cereal Growth Mix. Replace this with the real product description.",
+      "summary": "Crop nutrition for field crops. Full details coming soon.",
+      "description": "Full product details for Cereal Growth Mix are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/placeholder-field-crops.svg",
-      "featured": false,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": false
     },
     {
       "slug": "soil-health-plus",
       "crop": "field-crops",
       "name": "Soil Health Plus",
-      "summary": "Sample: a soil conditioning product.",
-      "description": "Sample description for Soil Health Plus. Replace this with the real product description.",
+      "summary": "Crop nutrition for field crops. Full details coming soon.",
+      "description": "Full product details for Soil Health Plus are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/placeholder-field-crops.svg",
-      "featured": false,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": false
     },
     {
       "slug": "real-mix",
       "crop": "nursery",
       "name": "Real Mix",
-      "summary": "Sample: gentle feed for new seedlings.",
-      "description": "Sample description for Real Mix. Replace this with the real product description.",
+      "summary": "Crop nutrition for nursery plants. Full details coming soon.",
+      "description": "Full product details for Real Mix are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/real-mix.webp",
-      "featured": true,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": true
     },
     {
       "slug": "sleek-gold",
       "crop": "nursery",
       "name": "Sleek Gold",
-      "summary": "Sample: encourages strong roots in young plants.",
-      "description": "Sample description for Sleek Gold. Replace this with the real product description.",
+      "summary": "Crop nutrition for nursery plants. Full details coming soon.",
+      "description": "Full product details for Sleek Gold are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/sleek-gold.webp",
-      "featured": true,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": true
     },
     {
       "slug": "nursery-growth-booster",
       "crop": "nursery",
       "name": "Nursery Growth Booster",
-      "summary": "Sample: steady growth for nursery stock.",
-      "description": "Sample description for Nursery Growth Booster. Replace this with the real product description.",
+      "summary": "Crop nutrition for nursery plants. Full details coming soon.",
+      "description": "Full product details for Nursery Growth Booster are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/placeholder-nursery.svg",
-      "featured": false,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": false
     },
     {
       "slug": "potting-mix-enhancer",
       "crop": "nursery",
       "name": "Potting Mix Enhancer",
-      "summary": "Sample: improves potting media nutrition.",
-      "description": "Sample description for Potting Mix Enhancer. Replace this with the real product description.",
+      "summary": "Crop nutrition for nursery plants. Full details coming soon.",
+      "description": "Full product details for Potting Mix Enhancer are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/placeholder-nursery.svg",
-      "featured": false,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": false
     },
     {
       "slug": "sapling-vigour-mix",
       "crop": "nursery",
       "name": "Sapling Vigour Mix",
-      "summary": "Sample: support for saplings before planting out.",
-      "description": "Sample description for Sapling Vigour Mix. Replace this with the real product description.",
+      "summary": "Crop nutrition for nursery plants. Full details coming soon.",
+      "description": "Full product details for Sapling Vigour Mix are being finalised. For information on use, dosage and availability, contact us or ask on WhatsApp.",
       "image": "images/products/placeholder-nursery.svg",
-      "featured": false,
-      "benefits": [
-        "Sample benefit 1: replace with a real benefit",
-        "Sample benefit 2: replace with a real benefit",
-        "Sample benefit 3: replace with a real benefit",
-        "Sample benefit 4: replace with a real benefit"
-      ],
-      "applicationMethod": "Sample: add how and when to apply this product.",
-      "dosage": "Sample: add the approved dosage for this product."
+      "featured": false
     }
   ]
 }

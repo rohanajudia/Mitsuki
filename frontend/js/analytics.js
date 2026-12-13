@@ -20,6 +20,9 @@
      amazon_click      any "Shop / Buy on Amazon" link (people leaving to buy on Amazon)
      product_view      a product details page was opened (product_name)
      enquire_click     the "Enquire now" button on a product page (product_name)
+     advice_click      the "Ask our team" button in the "Not sure which product fits?" box
+     email_click       any email link
+     product_search    someone searched on the products page (search_term)
 */
 const ANALYTICS_CONFIG = {
   ga4MeasurementId: "",      // e.g. "G-AB12CD34EF"
@@ -94,7 +97,11 @@ const ANALYTICS_CONFIG = {
     const href = link.getAttribute("href") || "";
     const where = { link_location: link.closest("footer") ? "footer" : link.closest("site-header") ? "header" : "page", page_path: location.pathname };
 
+    if (link.closest("advice-banner")) where.link_location = "advice_box";
+
     if (href.indexOf("wa.me/") !== -1)                 trackEvent("whatsapp_click", where);
+    else if (href.indexOf("mailto:") === 0)            trackEvent("email_click", where);
+    else if (href.indexOf("contact.html?topic=advice") === 0) trackEvent("advice_click", where);
     else if (href.indexOf("tel:") === 0)               trackEvent("call_click", where);
     else if (href.indexOf("instagram.com") !== -1)     trackEvent("instagram_click", where);
     else if (href.indexOf("amazon.in") !== -1)         trackEvent("amazon_click", Object.assign({ link_text: link.textContent.trim() }, where));

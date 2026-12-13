@@ -1,0 +1,24 @@
+/* advice-banner.css - "Not sure which product fits?" box (js/components/advice-banner.js) */
+.advice-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 32px;
+  padding: 32px 36px;
+  background: var(--green-100);
+  border: 2px solid var(--green-200);
+  border-left: 6px solid var(--green-500);
+  border-radius: var(--radius);
+}
+.advice-text h2 { margin-bottom: 0.25em; font-size: clamp(1.35rem, 3vw, 1.75rem); }
+.advice-text p { margin: 0; color: var(--text-muted); }
+.advice-actions { display: flex; flex-wrap: wrap; gap: 12px; flex: 0 0 auto; }
+.advice-actions .btn-outline { background: var(--white); }
+
+@media (max-width: 900px) {
+  .advice-banner { flex-direction: column; align-items: flex-start; padding: 24px; }
+}
+@media (max-width: 600px) {
+  .advice-actions { width: 100%; flex-direction: column; }
+  .advice-actions .btn { width: 100%; text-align: center; }
+}

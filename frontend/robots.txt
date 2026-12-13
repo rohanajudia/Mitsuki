@@ -1,0 +1,7 @@
+# Search engines only read robots.txt at the root of a domain (for example
+# https://www.example.com/robots.txt). While the site lives in a sub-folder, submit
+# sitemap.xml in Google Search Console instead.
+User-agent: *
+Allow: /
+
+Sitemap: https://rohanajudia.github.io/Mitsuki/frontend/sitemap.xml

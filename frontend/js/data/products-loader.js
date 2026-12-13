@@ -1,6 +1,10 @@
 /* Loads the product list from data/products.json.
    Used by the products page and the home page carousel.
    Edit products in data/products.json, not in JavaScript.
+   Fields per product: slug, crop, name, summary, description, image, featured (true/false).
+   Optional, shown on the product page only when filled in:
+     "benefits": ["...", "..."], "applicationMethod": "...", "dosage": "..."
+   After adding, removing or renaming a product, run: node tools/update-seo.js (updates sitemap.xml).
    Optional per product: "amazonUrl": "https://www.amazon.in/dp/XXXXXXXXXX" shows a "Buy on Amazon"
    button for that exact listing; without it the button opens the Mitsuki Amazon store. */
 const PRODUCTS_URL = "data/products.json";
