@@ -12,7 +12,7 @@ class SiteFooter extends HTMLElement {
         '<div class="container footer-grid">' +
           "<div>" +
             '<img class="footer-logo" src="images/logo.webp" alt="Mitsuki - Growing Strong" width="137" height="56" loading="lazy">' +
-            "<p>Crop nutrition for fruits, vegetables, field crops and nurseries.</p>" +
+            "<p>Crop nutrition for fruits, vegetables, field crops and nurseries. A family legacy since 1976.</p>" +
           "</div>" +
           "<div>" +
             "<h3>Quick links</h3>" +

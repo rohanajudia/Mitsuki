@@ -30,31 +30,33 @@
 
   <script src="js/consent.js?v=41652fa5" defer></script>
   <script src="js/analytics.js?v=08194934" defer></script>
-  <script src="js/config.js?v=9429c318" defer></script>
+  <script src="js/config.js?v=0b00a107" defer></script>
 
   <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=e6db0bbc">
 
   <link rel="preload" as="image" href="images/hero/hero-1920.webp" imagesrcset="images/hero/hero-1024.webp 1024w, images/hero/hero-1440.webp 1440w, images/hero/hero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="css/base.css?v=e4151d8f">
+  <link rel="stylesheet" href="css/base.css?v=9f72b000">
   <link rel="stylesheet" href="css/components/header.css?v=82299794">
   <link rel="stylesheet" href="css/components/footer.css?v=2f161423">
   <link rel="stylesheet" href="css/components/consent.css?v=39bc6dbf">
-  <link rel="stylesheet" href="css/components/hero.css?v=f6c0c58a">
+  <link rel="stylesheet" href="css/components/hero.css?v=9d7d8f59">
   <link rel="stylesheet" href="css/components/crop-strip.css?v=78b883f6">
   <link rel="stylesheet" href="css/components/cards.css?v=30306721">
   <link rel="stylesheet" href="css/components/carousel.css?v=4343b1bf">
+  <link rel="stylesheet" href="css/components/buy-options.css?v=d7446edd">
   <link rel="stylesheet" href="css/components/company-band.css?v=d15c9f15">
-  <link rel="stylesheet" href="css/components/sections.css?v=78658442">
+  <link rel="stylesheet" href="css/components/sections.css?v=01c7af45">
 
   <script src="js/data/crops.js?v=1d466adf" defer></script>
   <script src="js/data/products-loader.js?v=db77c566" defer></script>
   <script src="js/components/site-header.js?v=3d818e00" defer></script>
-  <script src="js/components/site-footer.js?v=e957a22c" defer></script>
+  <script src="js/components/site-footer.js?v=5a11cd53" defer></script>
   <script src="js/components/crop-strip.js?v=60fff3f0" defer></script>
   <script src="js/components/crop-cards.js?v=7a181826" defer></script>
   <script src="js/components/product-card.js?v=80729e70" defer></script>
+  <script src="js/components/buy-options.js?v=b9a4ce7c" defer></script>
   <script src="js/components/product-carousel.js?v=c14e2962" defer></script>
 </head>
 <body>
@@ -66,6 +68,7 @@
       <img class="hero-bg" src="images/hero/hero-1920.webp" srcset="images/hero/hero-1024.webp 1024w, images/hero/hero-1440.webp 1440w, images/hero/hero-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1000" fetchpriority="high">
       <div class="container hero-content">
         <div class="hero-text">
+          <p class="hero-eyebrow">A family legacy since 1976 &middot; Jamnagar, Gujarat</p>
           <h1>Growing Strong</h1>
           <p class="lead">Crop nutrition for fruits, vegetables, field crops and nurseries.</p>
           <div class="hero-actions">
@@ -104,18 +107,28 @@
       </div>
     </section>
 
-    <!-- EDIT THESE NUMBERS: change the number inside each <strong> and the label next to it. -->
-    <section class="section section-green">
+    <!-- EDIT THESE NUMBERS: change the number inside each <strong> and the label next to it.
+         Use only real figures here (for example dealers or farmers served, once confirmed). -->
+    <section class="section section-green" aria-label="Mitsuki at a glance">
       <div class="container">
         <div class="stats">
-          <div><strong class="stat-number">4</strong><span class="stat-label">Crop groups</span></div>
-          <div><strong class="stat-number">20</strong><span class="stat-label">Products</span></div>
-          <div><strong class="stat-number">100+</strong><span class="stat-label">Dealers (sample number)</span></div>
-          <div><strong class="stat-number">1000+</strong><span class="stat-label">Farmers (sample number)</span></div>
+          <div><strong class="stat-number">1976</strong><span class="stat-label">Our family legacy began</span></div>
+          <div><strong class="stat-number">3</strong><span class="stat-label">Generations serving farmers</span></div>
+          <div><strong class="stat-number">50</strong><span class="stat-label">Years of heritage in 2026</span></div>
+          <div><strong class="stat-number">4</strong><span class="stat-label">Crop groups covered</span></div>
         </div>
       </div>
     </section>
 
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-head">
+          <h2>Ways to buy Mitsuki</h2>
+          <p>Order online, talk to our team, or buy through a dealer near you.</p>
+        </div>
+        <buy-options hide="dealer"></buy-options>
+      </div>
+    </section>
     <section class="section">
       <div class="container">
         <div class="cta-banner">
@@ -125,21 +138,6 @@
           </div>
           <a class="btn btn-cta" href="become-a-dealer.html">Apply as a dealer</a>
         </div>
-      </div>
-    </section>
-
-    <section class="section section-light">
-      <div class="container contact-strip">
-        <div>
-          <h3>Visit us</h3>
-          <address data-contact="address">H/746, GJ SH 27, GIDC Phase-2, Dared, Jamnagar, Gujarat 361004</address>
-        </div>
-        <p>
-          <a href="tel:+918487929208" data-contact="phone" data-prefix="Call: ">Call: +91 84879 29208</a><br>
-          <a href="https://wa.me/918487929208" target="_blank" rel="noopener" data-contact="whatsapp" data-prefix="WhatsApp: ">WhatsApp: +91 84879 29208</a><br>
-          <a href="https://www.instagram.com/mitsukicrop.in" target="_blank" rel="noopener" data-contact="instagram" data-prefix="Instagram: ">Instagram: mitsukicrop.in</a>
-        </p>
-        <a class="btn btn-primary" href="contact.html">Contact us</a>
       </div>
     </section>
   </main>

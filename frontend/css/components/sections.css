@@ -129,10 +129,61 @@
 .empty-state { max-width: 560px; padding: 32px; background: var(--green-50); border: 2px dashed var(--green-200); border-radius: var(--radius); }
 .empty-state h2 { font-size: 1.4rem; }
 .empty-state-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-@media (max-width: 480px) { .empty-state-actions .btn { flex: 1 1 100%; } }   /* full-width, stacked on small phones */
+@media (max-width: 480px) { .empty-state-actions .btn { flex: 1 1 100%; } }
+
+/* Wide version: text on the left, buttons on the right (Dealer Network page) */
+.empty-state-wide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  max-width: none;
+  padding: 36px 40px;
+  border-style: solid;
+  border-width: 1px;
+  border-left: 6px solid var(--green-500);
+}
+.empty-state-wide[hidden] { display: none; }
+.empty-state-wide h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: 0.3em; }
+.empty-state-wide p:last-child { margin: 0; max-width: 40em; color: var(--text-muted); }
+.empty-state-wide .empty-state-actions { flex: 0 0 auto; margin-top: 0; }
+@media (max-width: 800px) {
+  .empty-state-wide { flex-direction: column; align-items: stretch; padding: 26px 22px; gap: 20px; }
+  .empty-state-wide .empty-state-actions .btn { flex: 1 1 auto; }
+}   /* full-width, stacked on small phones */
 
 /* Contact details list */
-.contact-list { list-style: none; margin: 0; padding: 0; }
+/* Contact page: one-tap actions */
+.panel-intro { margin: -4px 0 18px; color: var(--text-muted); }
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.quick-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 8px 12px;
+  border: 1px solid var(--green-200);
+  border-radius: var(--radius-sm);
+  background: var(--green-50);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
+}
+.quick-action svg { color: var(--green-700); }
+.quick-action:hover { background: var(--green-100); border-color: var(--green-500); transform: translateY(-1px); }
+.quick-action-wa svg { color: #1c844a; }
+@media (max-width: 1100px) and (min-width: 769px) { .quick-actions { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .quick-actions { grid-template-columns: repeat(2, 1fr); } }
+
+.contact-list { list-style: none; margin: 0; padding: 20px 0 0; border-top: 1px solid var(--green-100); }
 .contact-list li { margin-bottom: 16px; }
 .contact-list strong { display: block; }
 .contact-list address { font-style: normal; }

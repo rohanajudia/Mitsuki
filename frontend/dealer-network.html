@@ -29,21 +29,23 @@
 
   <script src="js/consent.js?v=41652fa5" defer></script>
   <script src="js/analytics.js?v=08194934" defer></script>
-  <script src="js/config.js?v=9429c318" defer></script>
+  <script src="js/config.js?v=0b00a107" defer></script>
 
   <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=e6db0bbc">
 
-  <link rel="stylesheet" href="css/base.css?v=e4151d8f">
+  <link rel="stylesheet" href="css/base.css?v=9f72b000">
   <link rel="stylesheet" href="css/components/header.css?v=82299794">
   <link rel="stylesheet" href="css/components/footer.css?v=2f161423">
   <link rel="stylesheet" href="css/components/consent.css?v=39bc6dbf">
-  <link rel="stylesheet" href="css/components/sections.css?v=78658442">
+  <link rel="stylesheet" href="css/components/buy-options.css?v=d7446edd">
+  <link rel="stylesheet" href="css/components/sections.css?v=01c7af45">
   <link rel="stylesheet" href="css/components/forms.css?v=7cb9c6d7">
 
   <script src="js/data/dealers.js?v=0d9312a0" defer></script>
   <script src="js/components/site-header.js?v=3d818e00" defer></script>
-  <script src="js/components/site-footer.js?v=e957a22c" defer></script>
+  <script src="js/components/site-footer.js?v=5a11cd53" defer></script>
+  <script src="js/components/buy-options.js?v=b9a4ce7c" defer></script>
   <script src="js/dealer-network.js?v=c5f1a473" defer></script>
 </head>
 <body>
@@ -65,15 +67,27 @@
           <select id="state-filter"></select>
         </div>
         <div class="dealer-list" id="dealer-list"></div>
-        <div class="empty-state" id="dealer-empty" hidden>
-          <h2>Our dealer list is coming soon</h2>
-          <p>We are building our dealer network. To buy Mitsuki products now, contact us. To sell them, apply as a dealer.</p>
+        <div class="empty-state empty-state-wide" id="dealer-empty" hidden>
+          <div>
+            <p class="eyebrow">Dealer list</p>
+            <h2>Our dealer list is coming soon</h2>
+            <p>We are building our dealer network. Until the list is ready, you can buy Mitsuki products in the ways below, or apply to become a dealer in your area.</p>
+          </div>
           <div class="empty-state-actions">
-            <a class="btn btn-primary" href="tel:+918487929208" data-contact="phone" data-prefix="Call ">Call +91 84879 29208</a>
-            <a class="btn btn-primary" href="contact.html">Contact us</a>
             <a class="btn btn-cta" href="become-a-dealer.html">Become a dealer</a>
+            <a class="btn btn-outline" href="contact.html">Contact us</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-head">
+          <h2>Buy Mitsuki today</h2>
+          <p>You don't need to wait for a dealer near you.</p>
+        </div>
+        <buy-options hide="dealer"></buy-options>
       </div>
     </section>
   </main>

@@ -1,0 +1,42 @@
+/* buy-options.css - "Ways to buy Mitsuki" cards */
+buy-options { display: block; }
+buy-options:not(:defined) { min-height: 260px; }   /* keeps the space while the cards load */
+
+.buy-grid { display: grid; gap: 20px; }
+.buy-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.buy-grid-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .buy-grid-3 { grid-template-columns: 1fr 1fr; } .buy-grid-3 .buy-card:last-child { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .buy-grid-2, .buy-grid-3 { grid-template-columns: 1fr; } }
+
+.buy-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 26px 24px;
+  background: var(--white);
+  border: 1px solid var(--green-200);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(36, 51, 36, 0.04);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.buy-card:hover { border-color: var(--green-500); box-shadow: var(--shadow-hover); }
+.buy-card h3 { margin: 14px 0 0.3em; font-size: 1.2rem; }
+.buy-card p { margin: 0 0 20px; color: var(--text-muted); }
+
+.buy-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--green-100);
+  color: var(--green-700);
+}
+
+.buy-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.buy-actions .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.buy-actions .btn svg { display: inline-block; flex: 0 0 auto; }
+@media (max-width: 640px) {
+  .buy-card { padding: 22px 20px 20px; }
+  .buy-actions .btn { flex: 1 1 100%; }
+}

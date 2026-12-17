@@ -22,7 +22,8 @@ const CONTACT = {
   email: "mitsukicrop@gmail.com",
   instagramHandle: "mitsukicrop.in",
   amazonStore: "https://www.amazon.in/stores/MitsukiCropEnergy/page/1672BDCF-DCC5-4D67-9D5C-AD57FBB238A3",
-  addressLines: ["H/746, GJ SH 27,", "GIDC Phase-2, Dared,", "Jamnagar, Gujarat 361004"]
+  addressLines: ["H/746, GJ SH 27,", "GIDC Phase-2, Dared,", "Jamnagar, Gujarat 361004"],
+  directions: "https://www.google.com/maps/search/?api=1&query=GIDC+Phase-2+Dared+Jamnagar+Gujarat+361004"
 };
 
 const SITE_CONFIG = {
@@ -64,7 +65,7 @@ function whatsappUrl(text) {
 
 /* Fill in contact details on the page.
    <a data-contact="phone" data-prefix="Call: ">...</a>   -> tel: link, text "Call: +91 ..."
-   data-contact = phone | whatsapp | instagram | email | amazon | address
+   data-contact = phone | whatsapp | instagram | email | amazon | directions | address
    Add data-keep-text to change only the link and leave the text as written.
    For address, add data-lines to put each line on its own row. */
 function fillContactDetails(root) {
@@ -74,7 +75,8 @@ function fillContactDetails(root) {
     whatsapp:  { href: whatsappUrl(),                    text: CONTACT.phoneDisplay },
     instagram: { href: instagramUrl,                     text: CONTACT.instagramHandle },
     email:     { href: "mailto:" + CONTACT.email,        text: CONTACT.email },
-    amazon:    { href: CONTACT.amazonStore,              text: null }
+    amazon:    { href: CONTACT.amazonStore,              text: null },
+    directions:{ href: CONTACT.directions,               text: null }
   };
   (root || document).querySelectorAll("[data-contact]").forEach(function (el) {
     const kind = el.getAttribute("data-contact");
