@@ -38,6 +38,21 @@
   padding-bottom: 36px;
 }
 
+/* Small heritage line above the headline */
+.hero-eyebrow {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(20, 32, 20, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(4px);
+}
+@media (max-width: 600px) { .hero-eyebrow { font-size: 0.8rem; padding: 5px 12px; margin-bottom: 10px; } }
 .hero-text h1 { color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35); }
 .hero-text .lead { max-width: 30em; color: rgba(255, 255, 255, 0.95); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35); }
 

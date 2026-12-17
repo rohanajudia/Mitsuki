@@ -1,14 +1,6 @@
 /* about.css - About Us page only */
 
-/* Small label above a heading */
-.eyebrow {
-  margin: 0 0 8px;
-  color: var(--green-700);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
+/* .eyebrow (small label above a heading) is in base.css */
 
 /* Who we are: text + photo */
 .about-intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
