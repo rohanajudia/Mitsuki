@@ -82,10 +82,8 @@
           '<div class="detail-actions">' +
             '<a class="btn btn-amazon" href="' + escapeHtml(product.amazonUrl || CONTACT.amazonStore) + '" target="_blank" rel="noopener">' +
               (product.amazonUrl ? "Buy on Amazon" : "Shop on Amazon") + "</a>" +
-            '<a class="btn btn-cta" href="contact.html?product=' + encodeURIComponent(product.name) + '">Enquire now</a>' +
             '<a class="btn btn-whatsapp" href="' + whatsappUrl("Hello Mitsuki, I would like to know more about " + product.name + ".") + '" target="_blank" rel="noopener">' +
               WHATSAPP_ICON + "Ask on WhatsApp</a>" +
-            '<a class="btn btn-outline btn-dealer" href="become-a-dealer.html">Become a dealer</a>' +
           "</div>" +
         "</div>" +
       "</div>" +
