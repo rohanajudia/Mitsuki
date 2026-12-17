@@ -48,4 +48,5 @@
   .detail-actions .btn { width: 100%; }
 }
 
+.detail-buy-note { margin: 10px 0 0; font-size: 0.88rem; color: var(--text-muted); }
 .detail-disclaimer { margin-top: 20px; padding: 12px 14px; font-size: 0.88rem; color: var(--text-muted); background: var(--green-50); border-left: 4px solid var(--green-200); border-radius: var(--radius-sm); }

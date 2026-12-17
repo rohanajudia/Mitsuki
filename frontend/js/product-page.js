@@ -81,10 +81,13 @@
           info +
           '<div class="detail-actions">' +
             '<a class="btn btn-amazon" href="' + escapeHtml(product.amazonUrl || CONTACT.amazonStore) + '" target="_blank" rel="noopener">' +
-              (product.amazonUrl ? "Buy on Amazon" : "Shop on Amazon") + "</a>" +
+              amazonButtonInner(product.amazonUrl ? "Buy on Amazon" : "Shop on Amazon") + "</a>" +
             '<a class="btn btn-whatsapp" href="' + whatsappUrl("Hello Mitsuki, I would like to know more about " + product.name + ".") + '" target="_blank" rel="noopener">' +
               WHATSAPP_ICON + "Ask on WhatsApp</a>" +
           "</div>" +
+          '<p class="detail-buy-note">' +
+            (product.amazonUrl ? "Buy this product" : "See our products") +
+            " on Amazon.in. It opens in a new tab, so you can come back here anytime.</p>" +
         "</div>" +
       "</div>" +
       '<advice-banner class="detail-advice" product="' + escapeHtml(product.name) + '"></advice-banner>' +

@@ -113,8 +113,23 @@ p { margin: 0 0 1em; }
 }
 
 /* "Buy / Shop on Amazon" buttons */
-.btn-amazon { background: #ffd27a; color: #1b1b1b; border-color: #e8a93a; }
-.btn-amazon:hover { background: #ffc24d; }
+.btn-amazon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #ffd27a;
+  color: #1b1b1b;
+  border-color: #e8a93a;
+  box-shadow: 0 2px 0 #d9952a;          /* slight "raised" edge so it reads as the main buy button */
+  transition: background-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+.btn-amazon:hover { background: #ffc24d; box-shadow: 0 4px 10px rgba(217, 149, 42, 0.35); transform: translateY(-1px); }
+.btn-amazon:active { transform: translateY(1px); box-shadow: 0 1px 0 #d9952a; }
+.btn-amazon:focus-visible { outline: 3px solid #1b1b1b; outline-offset: 3px; }
+.btn-amazon-logo { flex: 0 0 auto; width: 20px; height: 22px; margin-top: 2px; color: #111; }
+.btn-amazon-ext { flex: 0 0 auto; opacity: 0.7; transition: transform 0.2s, opacity 0.2s; }
+.btn-amazon:hover .btn-amazon-ext { opacity: 1; transform: translate(2px, -2px); }
 .carousel-more { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Text for screen readers only */
