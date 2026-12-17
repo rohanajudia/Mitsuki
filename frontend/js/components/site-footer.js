@@ -20,7 +20,6 @@ class SiteFooter extends HTMLElement {
               '<li><a href="index.html">Home</a></li>' +
               '<li><a href="about.html">About Us</a></li>' +
               '<li><a href="products.html">Products</a></li>' +
-              '<li><a href="dealer-network.html">Dealer Network</a></li>' +
               '<li><a href="become-a-dealer.html">Become a Dealer</a></li>' +
               '<li><a href="contact.html">Contact Us</a></li>' +
             "</ul>" +

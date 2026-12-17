@@ -23,7 +23,7 @@ const SITE_NAME = "Mitsuki Crop Energy";
 
 // Pages listed in the sitemap, most important first. product.html is handled per product.
 const PAGES = [
-  "index.html", "products.html", "about.html", "dealer-network.html",
+  "index.html", "products.html", "about.html",
   "become-a-dealer.html", "contact.html", "privacy.html", "terms.html"
 ];
 
