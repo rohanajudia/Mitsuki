@@ -4,7 +4,6 @@ const NAV_LINKS = [
   { label: "Home",           href: "index.html" },
   { label: "About Us",       href: "about.html" },
   { label: "Products",       href: "products.html" },
-  { label: "Dealer Network", href: "dealer-network.html" },
   { label: "Contact Us",     href: "contact.html" }
 ];
 
