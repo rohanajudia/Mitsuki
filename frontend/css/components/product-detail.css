@@ -44,6 +44,10 @@
   .related { margin-top: 44px; }
 }
 @media (max-width: 600px) {
+  .breadcrumb { margin-bottom: 14px; }
+  .product-detail-grid { gap: 16px; }
+  .product-detail-image img { aspect-ratio: 16 / 10; }   /* shorter photo, so the buttons show sooner */
+  .detail-actions { margin-top: 20px; gap: 10px; }
   .detail-actions .btn { width: 100%; }
 }
 

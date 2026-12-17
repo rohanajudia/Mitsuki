@@ -9,6 +9,7 @@
   --green-200: #cfe6bd;
   --green-500: #6fa83a;
   --green-600: #5b9230;
+  --green-700: #3f6e1f;   /* darker green for small text: readable on white (contrast 6:1) */
   --text: #243324;
   --text-muted: #556655;
   --red: #c9333b;
@@ -133,7 +134,8 @@ crop-cards:not(:defined) { display: block; min-height: 315px; }
 product-carousel:not(:defined) { display: block; min-height: 510px; }
 site-footer:not(:defined) { display: block; min-height: 496px; }
 #product-root.is-loading,
-#product-grid:empty { min-height: 100vh; }   /* product list / details still loading */
+#product-grid:empty,
+#product-grid[aria-busy="true"] { min-height: 100vh; }   /* product list / details still loading */
 @media (max-width: 768px) {
   crop-strip:not(:defined) { min-height: 80px; }
   site-footer:not(:defined) { min-height: 900px; }

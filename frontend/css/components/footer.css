@@ -50,14 +50,16 @@ site-footer { display: block; }
   gap: 8px;
   padding: 12px 18px;
   border-radius: 999px;
-  background: #1f8f4e;              /* WhatsApp-like green, dark enough for white text */
+  background: #1c844a;              /* WhatsApp-like green, dark enough for white text (4.7:1) */
   color: #fff;
   font-weight: 600;
   text-decoration: none;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
   transition: background-color 0.2s, transform 0.2s;
 }
-.whatsapp-float:hover { background: #177a41; transform: translateY(-2px); }
+.whatsapp-float { transition: opacity 0.25s, transform 0.25s, background-color 0.2s; }
+.whatsapp-float.is-hidden { opacity: 0; transform: translateY(16px); pointer-events: none; visibility: hidden; transition: opacity 0.25s, transform 0.25s, visibility 0s 0.25s; }
+.whatsapp-float:hover { background: #14653a; transform: translateY(-2px); }
 .footer-bottom { padding-bottom: 84px; }   /* keep the copyright line clear of the floating button */
 @media (max-width: 600px) {
   .whatsapp-float { padding: 14px; right: 14px; bottom: 14px; }
@@ -65,5 +67,5 @@ site-footer { display: block; }
   .whatsapp-float svg { width: 26px; height: 26px; }
 }
 
-.btn-whatsapp { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #1f8f4e; color: #fff; }
-.btn-whatsapp:hover { background: #177a41; color: #fff; }
+.btn-whatsapp { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #1c844a; color: #fff; }
+.btn-whatsapp:hover { background: #14653a; color: #fff; }

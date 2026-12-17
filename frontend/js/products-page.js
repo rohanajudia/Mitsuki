@@ -51,12 +51,33 @@
     history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
   }
 
+  // Each tab shows how many products it holds (matching the current search, if any).
   function renderTabs() {
-    const tabs = [{ slug: ALL, name: "All products" }].concat(CROPS);
+    const words = searchWords();
+    const found = loaded ? products.filter(function (p) { return matches(p, words); }) : [];
+    const tabs = [{ slug: ALL, name: "All" }].concat(CROPS);
     tabsEl.innerHTML = tabs.map(function (crop) {
-      return '<button class="tab" type="button" data-crop="' + escapeHtml(crop.slug) + '" aria-pressed="' + (crop.slug === current) + '">' +
-        escapeHtml(crop.name) + "</button>";
+      const label = escapeHtml(crop.name) + (crop.slug === ALL ? '<span class="tab-long"> products</span>' : "");
+      let count = ' <span class="tab-count is-pending" aria-hidden="true">0</span>';
+      let empty = false;
+      if (loaded) {
+        const n = crop.slug === ALL ? found.length : found.filter(function (p) { return p.crop === crop.slug; }).length;
+        empty = n === 0;
+        count = ' <span class="tab-count" aria-label="' + plural(n) + '">' + n + "</span>";
+      }
+      return '<button class="tab' + (empty ? " is-empty" : "") + '" type="button" data-crop="' + escapeHtml(crop.slug) + '" aria-pressed="' + (crop.slug === current) + '">' +
+        label + count + "</button>";
     }).join("");
+  }
+
+  function skeletonHtml(n) {
+    let html = "";
+    for (let i = 0; i < n; i++) {
+      html += '<div class="product-card is-skeleton" aria-hidden="true"><span class="skeleton-box"></span>' +
+        '<div class="product-card-body"><span class="skeleton-box skeleton-line short"></span>' +
+        '<span class="skeleton-box skeleton-line long"></span><span class="skeleton-box skeleton-line"></span></div></div>';
+    }
+    return html;
   }
 
   function plural(n) { return n + (n === 1 ? " product" : " products"); }
@@ -128,6 +149,7 @@
     searchEl.addEventListener("input", function () {
       query = searchEl.value.trim();
       updateAddress();
+      renderTabs();
       renderProducts();
       // Count a search in analytics once the visitor stops typing
       clearTimeout(searchTimer);
@@ -144,15 +166,36 @@
         searchEl.value = "";
         query = "";
         updateAddress();
+        renderTabs();
         renderProducts();
       }
     });
   }
 
+  /* ---------- "Search products" shortcut in the header (products.html#search) ---------- */
+  function focusSearchFromLink() {
+    if (location.hash !== "#search" || !searchEl) return;
+    searchEl.focus({ preventScroll: true });
+    searchEl.select();
+    document.getElementById("search").scrollIntoView({ block: "start" });
+  }
+  window.addEventListener("hashchange", focusSearchFromLink);
+  // Already on this page: the header link only changes the hash once, so handle repeat clicks too
+  document.addEventListener("click", function (e) {
+    const link = e.target.closest('a[href="products.html#search"]');
+    if (link && location.hash === "#search") { e.preventDefault(); focusSearchFromLink(); }
+  });
+  focusSearchFromLink();
+  // The browser jumps to #search itself after the page loads, which can take focus away: focus again then.
+  window.addEventListener("load", function () { setTimeout(focusSearchFromLink, 0); });
+
   renderTabs();
   noteEl.textContent = "Loading products...";
+  gridEl.innerHTML = skeletonHtml(6);
+  gridEl.setAttribute("aria-busy", "true");
 
   loadProducts()
-    .then(function (list) { products = list; loaded = true; renderProducts(); })
-    .catch(function () { noteEl.textContent = ""; gridEl.innerHTML = productsErrorHtml(); });
+    .then(function (list) { products = list; loaded = true; renderTabs(); renderProducts(); })
+    .catch(function () { noteEl.textContent = ""; gridEl.innerHTML = productsErrorHtml(); })
+    .then(function () { gridEl.removeAttribute("aria-busy"); });
 })();

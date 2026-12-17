@@ -58,7 +58,7 @@
 .product-card-tag { margin: 0 0 4px; font-size: 0.85rem; color: var(--text-muted); }
 .product-card-body h3 { margin-bottom: 0.3em; }
 .product-card-body p { color: var(--text-muted); font-size: 0.95rem; }
-.product-card-more { margin-top: auto; font-weight: 600; color: var(--green-600); }
+.product-card-more { margin-top: auto; font-weight: 600; color: var(--green-700); }
 .product-card:hover .product-card-more { text-decoration: underline; }
 
 /* Product grid (products page) */
@@ -68,7 +68,31 @@
   gap: 24px;
 }
 @media (max-width: 900px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .product-grid { grid-template-columns: 1fr; } }
+/* Phones: two compact cards per row, so a visitor sees several products at once */
+@media (max-width: 560px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .product-grid .product-card-body { padding: 10px 12px 14px; }
+  .product-grid .product-card-tag { font-size: 0.78rem; margin-bottom: 2px; }
+  .product-grid .product-card-body h3 { font-size: 1rem; line-height: 1.3; }
+  .product-grid .product-card-body p:not(.product-card-tag) { display: none; }   /* summary shows on the details page */
+  .product-grid .product-card-more { font-size: 0.9rem; }
+}
+
+/* Placeholder cards while the product list loads */
+.product-card.is-skeleton { pointer-events: none; }
+.skeleton-box {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--green-50) 25%, var(--green-100) 50%, var(--green-50) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+.is-skeleton .skeleton-box:first-child { aspect-ratio: 4 / 3; border-radius: 0; }
+.is-skeleton .skeleton-line { height: 0.9em; margin: 0 0 10px; }
+.is-skeleton .skeleton-line.short { width: 40%; }
+.is-skeleton .skeleton-line.long { width: 75%; height: 1.2em; }
+@keyframes skeleton-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton-box { animation: none; } }
 
 /* Product search (products page) */
 .product-search { position: relative; max-width: 560px; margin-bottom: 20px; }
@@ -108,10 +132,25 @@
   cursor: pointer;
 }
 .tab:hover { background: var(--green-50); }
+.tab-count {
+  display: inline-block;
+  min-width: 1.7em;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--green-50);
+  font-size: 0.8em;
+  font-weight: 700;
+  text-align: center;
+}
+.tab[aria-pressed="true"] .tab-count { background: rgba(255, 255, 255, 0.55); }
+.tab.is-empty { opacity: 0.6; }
+.tab-count.is-pending { visibility: hidden; }   /* keeps the space while products load, so tabs don't jump */   /* no matches for the current search */
 @media (max-width: 560px) {
-  .tabs { display: grid; grid-template-columns: 1fr 1fr; }
-  .tabs .tab:first-child { grid-column: 1 / -1; }   /* "All products" on its own row */
-  .tab { padding: 10px 12px; }
+  .tabs { gap: 8px; margin-bottom: 18px; }
+  .tab { padding: 7px 12px; font-size: 0.9rem; }   /* compact pills: all groups fit in two rows */
+  .tab-count { margin-left: 4px; }
+  .tab-long { display: none; }   /* "All products" -> "All" on phones */
 }
 .tab[aria-pressed="true"] { background: var(--green-500); border-color: var(--green-500); color: #17261a; }
 .results-note { color: var(--text-muted); margin-bottom: 20px; }

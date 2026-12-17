@@ -47,6 +47,15 @@ const PRIVACY_POLICY_VERSION = "13 December 2026";
     if (!el) return;
     el.className = "form-status is-visible is-" + type;
     el.textContent = text;
+    if (type === "success") {
+      // Offer a faster route, and make sure the message is on screen
+      const more = document.createElement("span");
+      more.className = "form-status-more";
+      more.innerHTML = 'Need a faster reply? <a href="' + escapeHtml(whatsappUrl("Hello Mitsuki, I just sent a message from your website.")) +
+        '" target="_blank" rel="noopener">Message us on WhatsApp</a>.';
+      el.appendChild(more);
+    }
+    if (type !== "info") el.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
   function successText(form) {
@@ -93,8 +102,12 @@ const PRIVACY_POLICY_VERSION = "13 December 2026";
     if (form.elements.email && form.elements.email.value) payload._replyto = form.elements.email.value.trim();
     payload["Sent from page"] = location.href;
 
+    const label = button.textContent;
     button.disabled = true;
-    showStatus(form, "info", "Sending...");
+    button.classList.add("is-busy");
+    button.setAttribute("aria-busy", "true");
+    button.textContent = "Sending\u2026";
+    showStatus(form, "info", "Sending your details\u2026");
 
     fetch(SITE_CONFIG.formEndpoint, {
       method: "POST",
@@ -120,7 +133,12 @@ const PRIVACY_POLICY_VERSION = "13 December 2026";
       .catch(function () {
         showStatus(form, "error", "We could not reach the server. Please try again, or call us on " + CONTACT.phoneDisplay + ".");
       })
-      .then(function () { button.disabled = false; });
+      .then(function () {
+        button.disabled = false;
+        button.classList.remove("is-busy");
+        button.removeAttribute("aria-busy");
+        button.textContent = label;
+      });
   }
 
   function setUp(form) {
@@ -133,9 +151,19 @@ const PRIVACY_POLICY_VERSION = "13 December 2026";
         INDIAN_STATES.map(function (s) { return '<option value="' + s + '">' + s + "</option>"; }).join("");
     }
 
-    // Digits-only fields (phone, PIN code)
+    // Digits-only fields (phone, PIN code).
+    // The length limit is applied here instead of by maxlength, because maxlength cuts a pasted
+    // "+91 98765 43210" down to "+91 98765 " BEFORE the spaces and +91 can be removed.
     form.querySelectorAll("[data-digits]").forEach(function (input) {
-      input.addEventListener("input", function () { input.value = input.value.replace(/\D/g, ""); });
+      const max = Number(input.getAttribute("maxlength")) || 0;
+      input.removeAttribute("maxlength");
+      input.addEventListener("input", function () {
+        let digits = input.value.replace(/\D/g, "");
+        // Phone: drop the +91 country code or a leading 0 ("+91 98765 43210", "098765 43210")
+        if (input.type === "tel" && max === 10 && digits.length > 10) digits = digits.replace(/^(91|0)/, "");
+        if (max) digits = digits.slice(0, max);
+        if (digits !== input.value) input.value = digits;
+      });
     });
 
     // Pre-fill the contact message when arriving from a product's Enquire button
@@ -150,6 +178,11 @@ const PRIVACY_POLICY_VERSION = "13 December 2026";
           "\nMy crop: \nStage of growth: ";
       } else if (product) {
         messageField.value = "I would like to enquire about " + product + ".";
+      }
+      // Arrived from "Enquire now" / "Ask our team": bring the form into view (it is below
+      // the contact details on phones), so the visitor sees their message is ready.
+      if (messageField.value) {
+        requestAnimationFrame(function () { form.scrollIntoView({ block: "start" }); });
       }
     }
 
