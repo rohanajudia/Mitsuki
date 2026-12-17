@@ -10,7 +10,8 @@
      frontend/sitemap.xml   - list of every page and product, for Google Search Console
      frontend/robots.txt    - tells search engines where the sitemap is
      the block between <!-- seo:start --> and <!-- seo:end --> at the top of every page
-     (canonical address, and the title/description/picture shown when a link is shared) */
+     (canonical address, and the title/description/picture shown when a link is shared)
+   and then runs version-assets.js (adds ?v= fingerprints to CSS/JS links). */
 "use strict";
 
 const fs = require("fs");
@@ -125,5 +126,8 @@ htmlFiles.forEach(function (file) {
 });
 
 console.log("SITE_URL: " + SITE_URL);
+
+// Also refresh the ?v= fingerprints on CSS/JS links, so visitors get the latest files
+require("./version-assets.js");
 console.log("sitemap.xml: " + urls.length + " addresses");
 console.log("Updated " + htmlFiles.length + " pages");
