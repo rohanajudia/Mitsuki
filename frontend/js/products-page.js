@@ -180,11 +180,6 @@
     document.getElementById("search").scrollIntoView({ block: "start" });
   }
   window.addEventListener("hashchange", focusSearchFromLink);
-  // Already on this page: the header link only changes the hash once, so handle repeat clicks too
-  document.addEventListener("click", function (e) {
-    const link = e.target.closest('a[href="products.html#search"]');
-    if (link && location.hash === "#search") { e.preventDefault(); focusSearchFromLink(); }
-  });
   focusSearchFromLink();
   // The browser jumps to #search itself after the page loads, which can take focus away: focus again then.
   window.addEventListener("load", function () { setTimeout(focusSearchFromLink, 0); });

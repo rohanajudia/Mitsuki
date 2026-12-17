@@ -69,7 +69,7 @@ class SiteFooter extends HTMLElement {
       queued = false;
       const typing = document.activeElement && document.activeElement.matches("input, textarea, select");
       const covered = Array.prototype.some.call(
-        document.querySelectorAll(".btn-whatsapp, form[data-form], footer.footer"), onScreen);
+        document.querySelectorAll(".btn-whatsapp, .detail-actions, form[data-form], footer.footer"), onScreen);
       float.classList.toggle("is-hidden", Boolean(typing || covered));
     }
 

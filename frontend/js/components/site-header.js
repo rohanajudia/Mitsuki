@@ -27,8 +27,8 @@ class SiteHeader extends HTMLElement {
           '<img src="images/logo.webp" alt="Mitsuki - Growing Strong" width="128" height="52">' +
         "</a>" +
         '<div class="header-tools">' +
-          // Search shortcut: opens the Products page with the search box ready to type in
-          '<a class="header-search" href="products.html#search" aria-label="Search products" title="Search products">' + SEARCH_ICON + "</a>" +
+          // Search shortcut: opens a search bar under the header (see openSearch below)
+          '<a class="header-search" href="products.html#search" role="button" aria-label="Search products" title="Search products" aria-expanded="false" aria-controls="header-search-panel">' + SEARCH_ICON + "</a>" +
           '<button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">' +
             "<span></span><span></span><span></span>" +
           "</button>" +
@@ -39,6 +39,15 @@ class SiteHeader extends HTMLElement {
           "</ul>" +
         "</nav>" +
       "</header>" +
+      // Search bar that drops down under the header; sends the visitor to products.html?q=...
+      '<div class="header-search-panel" id="header-search-panel" hidden>' +
+        '<form class="container" action="products.html" role="search">' +
+          '<label class="visually-hidden" for="header-search-input">Search products</label>' +
+          '<input type="search" id="header-search-input" name="q" placeholder="Search products, e.g. NPK" autocomplete="off" enterkeyhint="search">' +
+          '<button class="btn btn-primary" type="submit">Search</button>' +
+          '<button class="header-search-close" type="button" aria-label="Close search">&times;</button>' +
+        "</form>" +
+      "</div>" +
       '<div class="nav-backdrop" hidden></div>';
 
     const toggle = this.querySelector(".nav-toggle");
@@ -60,6 +69,40 @@ class SiteHeader extends HTMLElement {
     backdrop.addEventListener("click", function () { setOpen(false); });          // tap outside the menu
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen()) setOpen(false, true); });
     window.addEventListener("resize", function () { if (window.innerWidth > 900 && isOpen()) setOpen(false); });
+
+    /* ---------- Search ----------
+       Phones only show the keyboard when a box is focused during the tap itself, not after a page load.
+       So the search icon focuses a box straight away: the Products page's own search box when we are
+       on that page, otherwise a search bar that drops down under the header. */
+    const searchLink = this.querySelector(".header-search");
+    const panel = this.querySelector(".header-search-panel");
+    const panelInput = this.querySelector("#header-search-input");
+
+    function setSearchOpen(open) {
+      panel.hidden = !open;
+      searchLink.setAttribute("aria-expanded", String(open));
+      if (open) panelInput.focus();
+    }
+
+    searchLink.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (isOpen()) setOpen(false);
+      const pageSearch = document.getElementById("product-search");
+      if (pageSearch) {                       // already on the Products page
+        pageSearch.focus({ preventScroll: true });
+        pageSearch.select();
+        pageSearch.closest("form").scrollIntoView({ block: "start", behavior: "smooth" });
+        return;
+      }
+      setSearchOpen(panel.hidden);
+    });
+    this.querySelector(".header-search-close").addEventListener("click", function () { setSearchOpen(false); searchLink.focus(); });
+    panel.querySelector("form").addEventListener("submit", function (e) {
+      if (!panelInput.value.trim()) { e.preventDefault(); panelInput.focus(); }   // nothing typed yet
+    });
+    panel.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { setSearchOpen(false); searchLink.focus(); }
+    });
   }
 }
 

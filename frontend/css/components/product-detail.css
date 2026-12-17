@@ -35,9 +35,6 @@
 
 .detail-message { max-width: 560px; padding: 32px; background: var(--green-50); border: 2px dashed var(--green-200); border-radius: var(--radius); }
 
-@media (min-width: 601px) {
-  .detail-actions .btn-dealer { order: -1; } /* Become a Dealer first, Enquire Now second */
-}
 @media (max-width: 768px) {
   .product-detail-grid { grid-template-columns: 1fr; gap: 24px; }
   .detail-advice { margin-top: 40px; }
