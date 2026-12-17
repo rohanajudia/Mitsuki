@@ -43,9 +43,47 @@ class SiteFooter extends HTMLElement {
           "</nav>" +
         "</div>" +
       "</footer>" +
-      '<a class="whatsapp-float" href="' + whatsappUrl("Hello Mitsuki, I have a question.") + '" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">' +
-        WHATSAPP_ICON + '<span class="whatsapp-float-text">WhatsApp us</span>' +
-      "</a>";
+      '<aside class="quick-contact" aria-label="Quick contact">' +
+        '<a class="whatsapp-float" href="' + whatsappUrl("Hello Mitsuki, I have a question.") + '" target="_blank" rel="noopener" aria-label="WhatsApp us (opens WhatsApp)">' +
+          WHATSAPP_ICON + '<span class="whatsapp-float-text">WhatsApp us</span>' +
+        "</a>" +
+      "</aside>";
+
+    this.autoHideFloat(this.querySelector(".whatsapp-float"));
+  }
+
+  /* The floating button steps aside so it never covers something important:
+     - while another WhatsApp button, a form or the footer is on screen (it would cover them,
+       and there is already a way to reach us right there)
+     - while the visitor is typing (on phones the keyboard is open) */
+  autoHideFloat(float) {
+    if (!float) return;
+    let queued = false;
+
+    function onScreen(el) {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
+    }
+
+    function update() {
+      queued = false;
+      const typing = document.activeElement && document.activeElement.matches("input, textarea, select");
+      const covered = Array.prototype.some.call(
+        document.querySelectorAll(".btn-whatsapp, form[data-form], footer.footer"), onScreen);
+      float.classList.toggle("is-hidden", Boolean(typing || covered));
+    }
+
+    function queue() {
+      if (!queued) { queued = true; requestAnimationFrame(update); }
+    }
+
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    document.addEventListener("focusin", queue);
+    document.addEventListener("focusout", queue);
+    // Content added later (product details, search results) can bring a WhatsApp button on screen
+    new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
+    queue();
   }
 }
 

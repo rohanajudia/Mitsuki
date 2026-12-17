@@ -19,34 +19,47 @@ class SiteHeader extends HTMLElement {
       return '<li><a class="nav-link' + active + '" href="' + item.href + '"' + current + ">" + item.label + "</a></li>";
     }).join("");
 
+    const SEARCH_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zm5.3-2.2L21 21"/></svg>';
+
     this.innerHTML =
-      '<div class="container header-inner">' +
+      '<header class="container header-inner">' +
         '<a class="header-logo" href="index.html" aria-label="Mitsuki Crop Energy - Home">' +
           '<img src="images/logo.webp" alt="Mitsuki - Growing Strong" width="128" height="52">' +
         "</a>" +
-        '<button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">' +
-          "<span></span><span></span><span></span>" +
-        "</button>" +
+        '<div class="header-tools">' +
+          // Search shortcut: opens the Products page with the search box ready to type in
+          '<a class="header-search" href="products.html#search" aria-label="Search products" title="Search products">' + SEARCH_ICON + "</a>" +
+          '<button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">' +
+            "<span></span><span></span><span></span>" +
+          "</button>" +
+        "</div>" +
         '<nav class="nav" id="main-nav" aria-label="Main">' +
           '<ul class="nav-list">' + links +
             '<li><a class="btn btn-cta nav-cta" href="become-a-dealer.html">Become a Dealer</a></li>' +
           "</ul>" +
         "</nav>" +
-      "</div>";
+      "</header>" +
+      '<div class="nav-backdrop" hidden></div>';
 
     const toggle = this.querySelector(".nav-toggle");
     const nav = this.querySelector(".nav");
+    const backdrop = this.querySelector(".nav-backdrop");
 
-    function setOpen(open) {
+    function setOpen(open, returnFocus) {
       nav.classList.toggle("is-open", open);
+      backdrop.hidden = !open;
+      document.documentElement.classList.toggle("menu-open", open);   // stops the page behind from scrolling
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      if (!open && returnFocus) toggle.focus();
     }
+    const isOpen = function () { return nav.classList.contains("is-open"); };
 
-    toggle.addEventListener("click", function () { setOpen(!nav.classList.contains("is-open")); });
-    nav.addEventListener("click", function (e) { if (e.target.tagName === "A") setOpen(false); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
-    window.addEventListener("resize", function () { if (window.innerWidth > 900) setOpen(false); });
+    toggle.addEventListener("click", function () { setOpen(!isOpen()); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+    backdrop.addEventListener("click", function () { setOpen(false); });          // tap outside the menu
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen()) setOpen(false, true); });
+    window.addEventListener("resize", function () { if (window.innerWidth > 900 && isOpen()) setOpen(false); });
   }
 }
 

@@ -18,6 +18,25 @@ site-header {
 
 .header-logo img { height: 52px; width: auto; }
 
+/* Search shortcut + menu button sit together on the right */
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  order: 2;
+}
+.header-search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--text);
+}
+.header-search:hover { background: var(--green-100); color: var(--green-700); }
+
 .nav-list {
   display: flex;
   align-items: center;
@@ -54,10 +73,33 @@ site-header {
   margin: 5px 0;
   background: var(--text);
   border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+/* Hamburger turns into a close (x) icon while the menu is open */
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.nav-backdrop { display: none; }
+
+/* Desktop: nav sits before the search icon */
+@media (min-width: 901px) {
+  .nav { order: 1; margin-left: auto; }
+  .header-tools { margin-left: 0; }
 }
 
 @media (max-width: 900px) {
   .header-logo img { height: 44px; }
+
+  /* Dim the page behind the open menu; tapping it closes the menu */
+  .nav-backdrop:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    background: rgba(20, 30, 20, 0.45);
+    z-index: -1;
+  }
+  html.menu-open { overflow: hidden; }
   .nav-toggle { display: block; }
 
   .nav {
