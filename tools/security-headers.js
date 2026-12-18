@@ -69,7 +69,7 @@ const pages = fs.readdirSync(SITE_DIR).filter(function (f) { return f.endsWith("
   .concat([path.join(ROOT, "404.html")])
   .filter(function (f) { return fs.existsSync(f); });
 
-const BLOCK = /\n?[ \t]*<!-- security:start -->[\s\S]*?<!-- security:end -->/;
+const BLOCK = /\n?[ \t]*<!-- security:start[^>]*-->[\s\S]*?<!-- security:end -->/g;
 let changed = 0;
 pages.forEach(function (page) {
   const original = fs.readFileSync(page, "utf8");
