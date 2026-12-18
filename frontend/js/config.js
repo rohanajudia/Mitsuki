@@ -27,19 +27,13 @@ const CONTACT = {
 };
 
 const SITE_CONFIG = {
-  // Where the dealer and contact forms are sent. FormSubmit (formsubmit.co) emails every
-  // submission to the address in this link - no server needed.
-  // TO HIDE YOUR EMAIL FROM SPAMMERS: open the activation email FormSubmit sent to
-  // mitsukicrop@gmail.com, copy the random code it gives you (looks like 7f3c9a1b2d...),
-  // and paste it in place of the email address below:
-  //   formEndpoint: "https://formsubmit.co/ajax/7f3c9a1b2d..."
-  formEndpoint: "https://formsubmit.co/ajax/mitsukicrop@gmail.com",
-
-  // Subject line of the email you receive, per form.
-  formSubjects: {
-    dealer: "New dealer application - Mitsuki website",
-    contact: "New contact message - Mitsuki website"
-  }
+  // Where the dealer and contact forms are sent: a Google Apps Script "web app" that saves each
+  // form in your Google Sheet and emails you an alert. Your email address is not on the website.
+  // Setup (about 10 minutes): follow the steps at the top of tools/forms-google-apps-script.gs,
+  // then paste the web app URL here, e.g.
+  //   formEndpoint: "https://script.google.com/macros/s/AKfycb.../exec"
+  // While this is empty, the forms offer to send the details on WhatsApp instead.
+  formEndpoint: ""
 };
 
 function escapeHtml(value) {

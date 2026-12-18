@@ -1,9 +1,11 @@
 /* Form handling for every <form data-form> on the site (dealer + contact).
    - Inline error messages next to each field
    - Phone / PIN fields accept digits only
-   - Emails each submission through FormSubmit (SITE_CONFIG.formEndpoint), no server needed */
-// Change this date whenever privacy.html is updated, so each email shows which version was agreed to.
-const PRIVACY_POLICY_VERSION = "13 December 2026";
+   - Sends each submission to a Google Apps Script (SITE_CONFIG.formEndpoint) that saves it in
+     a Google Sheet and emails an alert. Setup steps: tools/forms-google-apps-script.gs
+   - If the form isn't connected yet, or sending fails, offers to send the message on WhatsApp */
+// Change this date whenever privacy.html is updated, so each record shows which version was agreed to.
+const PRIVACY_POLICY_VERSION = "18 December 2026";
 
 (function () {
   "use strict";
@@ -42,11 +44,19 @@ const PRIVACY_POLICY_VERSION = "13 December 2026";
     return !message;
   }
 
-  function showStatus(form, type, text) {
+  function showStatus(form, type, text, whatsappText) {
     const el = form.querySelector(".form-status");
     if (!el) return;
     el.className = "form-status is-visible is-" + type;
     el.textContent = text;
+    if (whatsappText) {
+      // Fallback: the same message, ready to send on WhatsApp
+      const alt = document.createElement("span");
+      alt.className = "form-status-more";
+      alt.innerHTML = '<a class="btn btn-whatsapp" href="' + escapeHtml(whatsappUrl(whatsappText)) +
+        '" target="_blank" rel="noopener">' + (typeof WHATSAPP_ICON === "string" ? WHATSAPP_ICON : "") + "Send on WhatsApp instead</a>";
+      el.appendChild(alt);
+    }
     if (type === "success") {
       // Offer a faster route, and make sure the message is on screen
       const more = document.createElement("span");
@@ -84,23 +94,36 @@ const PRIVACY_POLICY_VERSION = "13 December 2026";
       return;
     }
 
-    const payload = {
-      _subject: (SITE_CONFIG.formSubjects && SITE_CONFIG.formSubjects[kind]) || "New message - Mitsuki website",
-      _template: "table",
-      _captcha: "false"
-    };
+    // Field list in form order: [["Full name", "Ramesh"], ["Phone number", "98..."], ...]
+    const fields = [];
     Array.from(form.elements).forEach(function (input) {
-      if (!input.name || input.name === "website" || input.type === "submit") return;
-      if (input.name === "consent") return;              // recorded separately below
-      payload[fieldLabel(form, input)] = input.value.trim();
+      if (!input.name || input.name === "website" || input.name === "consent" || input.type === "submit") return;
+      fields.push([fieldLabel(form, input), input.value.trim()]);
     });
     // Record of consent (DPDP Act): what was agreed to, and when
-    payload["Consent"] = form.elements.consent && form.elements.consent.checked
+    fields.push(["Consent", form.elements.consent && form.elements.consent.checked
       ? "Yes - agreed to Privacy Policy (version " + PRIVACY_POLICY_VERSION + ") on " +
         new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST"
-      : "No";
-    if (form.elements.email && form.elements.email.value) payload._replyto = form.elements.email.value.trim();
-    payload["Sent from page"] = location.href;
+      : "No"]);
+    fields.push(["Sent from page", location.href]);
+
+    // The same details as a WhatsApp message, offered if the form can't be sent
+    const heading = kind === "dealer" ? "New dealer application - Mitsuki website" : "New message - Mitsuki website";
+    const whatsappText = heading + "\n" + fields.filter(function (f) {
+      return f[1] && f[0] !== "Consent" && f[0] !== "Sent from page";
+    }).map(function (f) { return f[0] + ": " + f[1]; }).join("\n");
+
+    if (!SITE_CONFIG.formEndpoint) {
+      showStatus(form, "error", "Our online form is being set up. Please send your details on WhatsApp, or call us on " + CONTACT.phoneDisplay + ".", whatsappText);
+      return;
+    }
+
+    const payload = {
+      _form: kind,
+      _elapsed: String(Date.now() - (Number(form.getAttribute("data-started")) || Date.now())),
+      _fields: JSON.stringify(fields),
+      website: form.elements.website ? form.elements.website.value : ""
+    };
 
     const label = button.textContent;
     button.disabled = true;
@@ -109,10 +132,10 @@ const PRIVACY_POLICY_VERSION = "13 December 2026";
     button.textContent = "Sending\u2026";
     showStatus(form, "info", "Sending your details\u2026");
 
+    // Plain form-encoded POST: no special headers, so the browser can send it straight to Google
     fetch(SITE_CONFIG.formEndpoint, {
       method: "POST",
-      headers: { "Accept": "application/json" },
-      body: new URLSearchParams(payload)     // form-encoded: the format FormSubmit handles most reliably
+      body: new URLSearchParams(payload)
     })
       .then(function (response) {
         return response.json().catch(function () { return {}; }).then(function (data) {
@@ -120,18 +143,19 @@ const PRIVACY_POLICY_VERSION = "13 December 2026";
         });
       })
       .then(function (result) {
-        if (result.ok && String(result.data.success) === "true") {
+        if (result.ok && result.data.success === true) {
           const message = successText(form);   // read the name before the form is cleared
           form.reset();
           showStatus(form, "success", message);
           if (typeof trackEvent === "function") trackEvent("generate_lead", { form_type: kind });
         } else {
           if (result.data && result.data.message) console.warn("Form service:", result.data.message);
-          showStatus(form, "error", "We could not send your message. Please try again, or call us on " + CONTACT.phoneDisplay + ".");
+          showStatus(form, "error", (result.data && result.data.message ? result.data.message + " " : "We could not send your message. ") +
+            "You can send it on WhatsApp instead, or call us on " + CONTACT.phoneDisplay + ".", whatsappText);
         }
       })
       .catch(function () {
-        showStatus(form, "error", "We could not reach the server. Please try again, or call us on " + CONTACT.phoneDisplay + ".");
+        showStatus(form, "error", "We could not reach the server. You can send your message on WhatsApp instead, or call us on " + CONTACT.phoneDisplay + ".", whatsappText);
       })
       .then(function () {
         button.disabled = false;
@@ -143,6 +167,7 @@ const PRIVACY_POLICY_VERSION = "13 December 2026";
 
   function setUp(form) {
     form.setAttribute("novalidate", "");
+    form.setAttribute("data-started", String(Date.now()));   // bots submit within a second or two
 
     // State dropdown
     const stateSelect = form.querySelector("select[data-states]");
