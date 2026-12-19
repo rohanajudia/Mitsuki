@@ -4,4 +4,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rohanajudia.github.io/Mitsuki/frontend/sitemap.xml
+Sitemap: https://mitsukicrop.in/sitemap.xml

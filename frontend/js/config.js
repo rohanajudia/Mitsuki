@@ -5,7 +5,7 @@
 // If you move to your own domain, change it here AND in sitemap.xml, robots.txt and the
 // <link rel="canonical"> / og: tags at the top of each page (run: node tools/update-seo.js).
 // Also change SITE_BASE in 404.html (repository root), the "page not found" page.
-const SITE_URL = "https://rohanajudia.github.io/Mitsuki/frontend/";
+const SITE_URL = "https://mitsukicrop.in/";
 
 // Google Search Console (lets you submit sitemap.xml and see how people find you on Google).
 // In Search Console choose "URL prefix", enter SITE_URL, pick "HTML tag", and paste ONLY the

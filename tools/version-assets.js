@@ -18,7 +18,6 @@ const SITE_DIR = path.join(ROOT, "frontend");
 
 const pages = fs.readdirSync(SITE_DIR).filter(function (f) { return f.endsWith(".html"); })
   .map(function (f) { return path.join(SITE_DIR, f); })
-  .concat([path.join(ROOT, "404.html")])
   .filter(function (f) { return fs.existsSync(f); });
 
 const cache = {};
@@ -32,8 +31,8 @@ function fingerprint(rel) {
   return cache[rel];
 }
 
-// href="css/x.css" | src="js/x.js" | the same under /Mitsuki/frontend/ (404 page), with or without an old ?v=
-const LINK = /\b(href|src)="((?:\/Mitsuki\/frontend\/)?)((?:css|js)\/[^"?#]+\.(?:css|js))(?:\?v=[^"]*)?"/g;
+// href="css/x.css" | src="js/x.js" | the same starting with "/" (404 page), with or without an old ?v=
+const LINK = /\b(href|src)="(\/?)((?:css|js)\/[^"?#]+\.(?:css|js))(?:\?v=[^"]*)?"/g;
 
 let changed = 0;
 pages.forEach(function (page) {

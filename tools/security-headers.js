@@ -8,7 +8,7 @@
                               connections from this website and the services listed below.
                               If someone ever managed to slip a script into a page, the browser
                               would refuse to run it.
-     Referrer policy          other sites only see "rohanajudia.github.io", not the full page
+     Referrer policy          other sites only see "mitsukicrop.in", not the full page
                               address, when a visitor clicks through to them.
 
        node tools/security-headers.js      (update-seo.js also runs this)
@@ -66,7 +66,6 @@ function inlineScriptHashes(html) {
 
 const pages = fs.readdirSync(SITE_DIR).filter(function (f) { return f.endsWith(".html"); })
   .map(function (f) { return path.join(SITE_DIR, f); })
-  .concat([path.join(ROOT, "404.html")])
   .filter(function (f) { return fs.existsSync(f); });
 
 const BLOCK = /\n?[ \t]*<!-- security:start[^>]*-->[\s\S]*?<!-- security:end -->/g;
